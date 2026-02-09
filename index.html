@@ -1,0 +1,176 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            Valentine ❤️
+        </title>
+        <style>
+            body {
+                background: #ffe6ee;
+                font-family: Arial;
+                text-align: center;
+                padding-top: 80px;
+            }
+            .card {
+                background: white;
+                width: 360px;
+                margin: auto;
+                padding: 20px;
+                border-radius: 20px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                position: relative;
+            }
+            button {
+                padding: 10px 20px;
+                font-size: 18px;
+                border-radius: 20px;
+                cursor: pointer;
+                margin: 10px;
+            }
+            #yes {
+                background: #ff4d79;
+                color: white;
+            }
+            #no {
+                background: #ffb3c6;
+                color: white;
+                position: relative;
+                transition: 0.2s ease;
+            }
+            .hidden {
+                display: none;
+            }
+            img {
+                width: 250px;
+                margin-top: 10px;
+                border-radius: 10px;
+            }
+            .confetti {
+                position: fixed;
+                width: 10px;
+                height: 10px;
+                top: -10px;
+                animation: fall linear infinite;
+                border-radius: 50%;
+            }
+
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                }
+            }
+            @keyframes shake {
+                0% {transform: rotate(0deg);}
+                25% {transform: rotate(3deg);}
+                50% {transform: rotate(-3deg);}
+                75% {transform: rotate(3deg);}
+                100% {transform: rotate(0deg);}
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+
+        <h2 id="question">Tushuuu, will you be my Valentine? 💕</h2>
+
+        <div id="buttons">
+            <button id="yes" onclick="showLove()">Yes</button>
+            <button id="no" onmouseover="moveNo()">No</button>
+            <p id="shylabel" style="font-size: 14px; color: #ff4d79; text-align: center;">
+                No is shy 🙈
+            </p>
+        </div>
+
+        <div id="result" class="hidden">
+            <h1>YAY! My forever Valentine😍🎉</h1>
+
+    <!-- CHANGE THIS IMAGE -->
+            <img src="ourphoto.jpeg" style="width:180px; border-radius:12px; margin:10px auto; display:block;">
+
+            <p style="color: #C2185B; line-height: 1.6;">
+                I didn't just find a Husband,<br>
+                I found my best friend, my comfort<br>
+                and my whole heart.<br>
+                Thank you for handling my moods,<br>
+                 my overthinking and still loving me so gently.<br>
+                <strong style="font-size:20px;">
+                I'm sooooo lucky you are mineeeee, Tushuuuuuu 😘💖</strong></p>
+        </div>
+
+        </div>
+
+    <script>
+    let currentX = 0;
+    let currentY = 0;
+
+    const shyTexts = [
+    "No is shy 🙈",
+    "Don't touch me 😭",
+    "Click YES na 🥺",
+    "I’m feeling shy 👉👈",
+    "No button on holiday 😂"
+    ];
+
+    function moveNo() {
+        const noBtn = document.getElementById("no");
+        const label = document.getElementById("shylabel");
+
+    // change cute text
+        label.innerText =
+            shyTexts[Math.floor(Math.random() * shyTexts.length)];
+
+    // gentle movement only
+        let offsetX = (Math.random() * 100) - 50;
+        let offsetY = (Math.random() * 70) - 35;
+
+        currentX += offsetX;
+        currentY += offsetY;
+
+        currentX = Math.max(-100, Math.min(100, currentX));
+        currentY = Math.max(-70, Math.min(70, currentY));
+
+        noBtn.style.transform =
+            `translate(${currentX}px, ${currentY}px)`;
+
+    // little shake effect
+        noBtn.style.animation = "shake 0.3s";
+        setTimeout(() => noBtn.style.animation = "", 300);
+    }
+
+    function showLove() {
+        document.getElementById("question").style.display = "none";
+        document.getElementById("buttons").style.display = "none";
+        document.getElementById("result").classList.remove("hidden");
+
+        startConfetti();
+    }
+
+    function startConfetti() {
+        for (let i = 0; i < 35; i++) {
+            let confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.animationDuration =
+                Math.random() * 3 + 4 + "s";
+
+            const colors = [
+                "#ff4d79","#ff99b3","#ffd6e5",
+                "#ff6699","#ffffff"
+            ];
+
+            confetti.style.background =
+                colors[Math.floor(Math.random()*colors.length)];
+
+            document.body.appendChild(confetti);
+        }
+
+        setTimeout(() => {
+            document.querySelectorAll(".confetti")
+            .forEach(c => c.remove());
+        }, 6000);
+    }
+    </script>
+    </body>
+</html>
